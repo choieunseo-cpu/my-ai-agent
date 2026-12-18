@@ -78,6 +78,14 @@ export async function onRequestPost(context) {
     return Response.json({ 상태: "물음", 내용: "무엇을 도와드릴지 한 줄만 적어 주세요." });
   }
 
+    // 2차 멈춤: 대상 학년(초6, 중1 등)이 없으면 AI를 부르지 않고 되묻는다.
+  // 테스트 5·6에서 AI가 학년 유무를 안정적으로 판단하지 못해 코드로 옮김.
+  if (!/[초중고]\s*[1-6]|[1-6]\s*학년/.test(입력)) {
+    return Response.json({ 상태: "물음", 내용: "대상 학년이 몇 학년인가요? (예: 초6, 중1)" });
+  }
+
+  
+
   const 메시지 = [
     { role: "system", content: 지시문 },
     { role: "user", content: 입력 },
