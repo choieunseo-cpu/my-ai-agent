@@ -84,7 +84,13 @@ export async function onRequestPost(context) {
     return Response.json({ 상태: "물음", 내용: "대상 학년이 몇 학년인가요? (예: 초6, 중1)" });
   }
 
+    // 3차 멈춤: 수업 내용이 너무 짧으면(공백 빼고 40자 미만) AI를 부르지 않고 되묻는다.
+  if (입력.replace(/\s/g, "").length < 40) {
+    return Response.json({ 상태: "물음", 내용: "수업 흐름을 적어 주세요." });
+  }
+
   
+
 
   const 메시지 = [
     { role: "system", content: 지시문 },
